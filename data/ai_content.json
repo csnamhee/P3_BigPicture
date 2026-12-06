@@ -1,0 +1,161 @@
+{
+ "members": [
+  {
+   "name": "Seeyeon Kim",
+   "role": "PCA tab · Data 1 Step 5",
+   "sections": [
+    {
+     "label": "What AI did",
+     "sub": "",
+     "html": "<p>Used AI as a coding assistant for the PCA tab. Based on the workflow,\nevaluation rules, and caching structure I specified, AI helped draft the\nR code and Shiny modules. It also checked the raw data files before\nmodeling, helped debug layout problems, and translated and polished the\nEnglish labels and insight text.</p>"
+    },
+    {
+     "label": "What I did",
+     "sub": "",
+     "html": "<p>Designed the tab so users can follow the whole search process: an\nuploaded shoe image is projected onto the principal components,\nreconstructed, and matched to its five most similar catalogue images. To\nshow how reliable the search is, I compared validation accuracy across K\n= 1–150 components and four distance metrics. I also added a confusion\nmatrix, per-category precision and recall, and a robustness check for\nbrightness, noise, and position changes. To keep the evaluation honest,\nPCA was refitted on the training images only, so the validation images\nnever influenced the components. Furthermore, to maximize computational\nefficiency, I separated heavy validation and stress-test calculations\ninto an offline script (prepare_pca_eval.R) that saves leak-free\nTrain/Validation results into a single RDS file (pca_eval_cache.rds),\nwhich the app loads once at startup. For the interactive search and\nstress-test panels, I used Shiny's eventReactive() with action buttons\nso image projection and distance calculations run only when requested\nrather than on every slider change. I also verified the statistical\nlogic, resolved layout compatibility issues, and wrote the dynamic\nConcept &amp; Insight cards.</p>"
+    },
+    {
+     "label": "Reflection",
+     "sub": "",
+     "html": "<p>AI was most helpful in turning my plans into working code quickly.\nOnce I had decided the models, the evaluation periods, the leakage rule,\nand the metrics, it wrote the pre-computation scripts and Shiny modules,\nand it checked the raw files before modeling. However, it also failed in\nways that were not visible until people used the app. My team found that\nthe error table was crowded with symbols and columns, and that the WAPE\naxis changed scale between scopes, which made comparisons misleading. So\nI learned not to accept code because it runs, but to set checks in\nadvance and to verify the results in the browser and on other machines.\nThe most useful lesson about the data itself was that a good forecast of\nhow much is not the same as a good forecast of where. M1 halved the\nBaseline's error (WAPE 7.88% vs. 14.93%), but it caught only 19 of the\n60 actual top-5 places, barely more than the Baseline's 18. Adding\nwarehouse area or item mix did not help either. This changed how we\nframed Step 6: the model's top 5 became a shortlist to check against\nfield information, not a final answer.</p>"
+    },
+    {
+     "label": "Contribution",
+     "sub": "",
+     "html": "<p><strong>PCA tab</strong></p>\n<ul>\n<li><p>Designed the tab structure: search pipeline (projection →\nreconstruction → top-5 matches), validation accuracy by K and distance\nmetric, confusion matrix, per-category precision/recall, and robustness\ncheck.</p></li>\n<li><p>Set the evaluation rule of refitting PCA on training images only,\nand moved heavy validation into an offline script (prepare_pca_eval.R →\npca_eval_cache.rds).</p></li>\n<li><p>Used eventReactive() with action buttons so calculations run only\non request; checked the results and refined the insight text.</p></li>\n<li><p>Wrote the dynamic Concept &amp; Insight cards.</p></li>\n</ul>\n<p><strong>Data 1 tab</strong></p>\n<ul>\n<li><p>Checked the input data for missing and duplicated values before\nmodeling.</p></li>\n<li><p>Built Step 5 (model comparison) from precomputed results only\n(forecast_results.rds), and connected Step 5 to the team's Data 1\ntab.</p></li>\n<li><p>Wrote the \"Link to Step 5\" notes in Steps 2–4.</p></li>\n</ul>"
+    }
+   ]
+  },
+  {
+   "name": "Aerim Jang",
+   "role": "Data 1 Steps 0–4",
+   "sections": [
+    {
+     "label": "What AI did",
+     "sub": "",
+     "html": "<p>AI wrote the first draft of the R Shiny code for Steps 0 to 4 from the plan our team wrote, in our team's module format (data1_ui / data1_server). It built the figures in the plan (line chart, district × item heatmap, monthly line chart with the 14 days before Seollal and Chuseok shaded, and warehouse scatter plot with the rank correlation), added hover information, and wrote code that fills in the Insight cards so the sentences change with the selection. We first wrote the Insight text and other on-screen text in Korean so that our team could read it easily, and AI translated it into English. AI also helped revise the code after our feedback and fixed errors when we showed it the error messages.</p>"
+    },
+    {
+     "label": "What we did",
+     "sub": "Data 1 · Steps 0–4",
+     "html": "<p>Our team wrote the Project 3 plan ourselves: the mission story, Steps 0 to 6, the plot and interactive controls of each step, the Insight card structure, and the model table for Step 5. After the draft, we ran the app, checked every figure and sentence, and gave feedback step by step (for example, making Step 0 easier to read, adding an Insight card to Step 1, removing extra items in Step 3, and adding the p-value in Step 4). We revised the code together with AI, and we fixed the parts that looked wrong by ourselves, then ran and checked the app again.</p>"
+    },
+    {
+     "label": "Reflection",
+     "sub": "",
+     "html": "<p>AI helped me most with the parts of R Shiny that we did not learn in class, such as hover information, card layout, and design details like font sizes and spacing. I did not have to tune these one by one. It also translated our Korean working text into English and found the cause of errors when the app did not run.</p>\n<p>However, I could not trust the code without checking it. When I ran it, there were errors, and sometimes AI added things I had not asked for or misunderstood my instruction. So I had to read and run every new version and question numbers I did not understand. I learned to give AI clear instructions and compare each version with the previous one. AI saves a lot of time, but I need enough knowledge of the data and the code to judge whether its output is correct.</p>"
+    },
+    {
+     "label": "Contribution",
+     "sub": "",
+     "html": "<p><strong>Data 1 tab (Steps 0–4)</strong></p>\n<ul>\n<li>Implemented the Data 1 tab (tab_data1) in R Shiny based on our Project 3 plan</li>\n<li>Wrote the “What we see” and “What we learned” sentences of each Insight card after looking at the plots</li>\n<li>Matched the design to the Data 2 tab, collected feedback from teammates, and revised the tab based on it to finish Steps 0 to 4</li>\n</ul>"
+    }
+   ]
+  },
+  {
+   "name": "Namhee Kim",
+   "role": "Data 1 Step 6 · AI tab · app integration and deployment",
+   "sections": [
+    {
+     "label": "What AI did",
+     "sub": "",
+     "html": "<ul>\n<li>\n<p><strong>Built the Shiny module from my plan.</strong> Following the\ndirection I set, it turned the Step 6 plan into a working R Shiny\nmodule. The module reads the Step 5 results and picks 5 of 50\ndistrict-tasks each month. It splits temporary staff by expected\nincrease and marks each spot as \"deploy now\" or \"reserve\". It also wrote\nthe on-screen English text.</p>\n</li>\n<li>\n<p><strong>Suggested fixes for errors I hit while building the\napp.</strong> When I ran the app in RStudio and reported errors, it\nsuggested how to fix each one. Examples were the working-folder setting,\nthe data file not being found at run time, functions missing inside the\nteam app, and a ggplot scale error. It also made the module\nself-contained so it runs inside the team app.</p>\n</li>\n<li>\n<p><strong>Ran the comparisons I asked for while I refined the decision\nrules.</strong> These checks tested whether each rule held up in the\ndata:</p>\n\n<ul>\n<li>\n<p>the error window for the deploy rule: the model's error over 3, 6 and\n12 months</p>\n</li>\n<li>\n<p>deciding by <em>increase in parcels</em> vs. by <em>increase rate\n(%)</em></p>\n</li>\n<li>\n<p>extra metrics for <em>timing</em> (how much of the surge the\ndeploy-now staff covered) and <em>allocation</em> (how well the staff\nshares matched the actual surge)</p>\n</li>\n</ul></li>\n</ul>"
+    },
+    {
+     "label": "What I did",
+     "sub": "Data 1 · Step 6",
+     "html": "<ul>\n<li>\n<p><strong>Set the rules for placing staff.</strong> Each month we\nchoose 5 <em>spots</em> to support, not 5 <em>teams</em> to send. Staff\nare split as a share (%) of the temporary workforce, because we have no\ndata on how many parcels one worker can handle. For \"deploy now\" vs.\n\"reserve\", I set a line based on evidence instead of an arbitrary\nnumber: the model's own forecast error. If the expected increase is\nlarger than the model's usual error, staff go now. If not, the share is\nheld until field data confirms the rise.</p>\n</li>\n<li>\n<p><strong>Pointed out logical problems in AI's design and proposed\nbetter ways.</strong></p>\n\n<ul>\n<li>\n<p>A \"watch only\" group with zero staff did not fit our goal of sending\nstaff to the selected spots. I changed it to a reserve share that is set\naside in advance.</p>\n</li>\n<li>\n<p>\"5 teams\" was never part of the task, so I changed it to \"5\nspots\".</p>\n</li>\n<li>\n<p>The fixed 10% / 5% tiers had no reason behind them, so I replaced\nthem with the model-error rule.</p>\n</li>\n</ul></li>\n<li>\n<p><strong>Gave reasons for the time window and the model\nchoice.</strong></p>\n\n<ul>\n<li>\n<p>I used the model's error over the <strong>12 months before each\ndecision</strong>, a window with a clear reason. A full year covers\nevery season, including the holiday months and the year-end peak, and it\nuses only information available at the time of the decision.</p>\n</li>\n<li>\n<p>I chose <strong>M1 over M2-1</strong> for Step 6 based on how the\nerror is used in this project. Both caught the same number of top-5\nspots (19 of 60). But Step 6 uses the forecast increase directly to\nsplit staff and to decide deploy vs. reserve, so the model with the\nlower error (M1, 7.88% vs. 8.22%) fits this step better.</p>\n</li>\n</ul></li>\n<li>\n<p><strong>Tested and refined the results myself.</strong> I ran the app\nand reported errors and changes that did not show up. I pointed out that\nsurge coverage only scores <em>where</em> we chose, not <em>how\nmuch</em> or <em>when</em>. I also asked for unclear slide text to be\nrewritten.</p>\n</li>\n</ul>"
+    },
+    {
+     "label": "Reflection",
+     "sub": "",
+     "html": "<p>AI turned the direction I proposed into Shiny code that actually ran\nas an app. It also checked whether the rules I proposed were sound, both\nin logic and in the numbers. For example, it compared 3-, 6- and\n12-month error windows before I chose one. It also found a leakage\nproblem in its own earlier design: using the full 2023 error to make\ndecisions during 2023. When I pointed out a design that did not make\nsense, it suggested ideas to fix it. Working with AI helped me develop\nmy own ideas further. Even without deep coding knowledge, I could\nquickly get code and run it to see whether an idea worked.</p>\n<p>However, not everything AI suggested was logically sound. Some errors\ncould only be found by someone who clearly understood our team's goal.\nOne was AI's idea of sending one team to each of the 5 surge spots,\nwhich did not fit our purpose: the task was to choose 5 spots, not to\nsend 5 teams. I changed this to splitting the temporary workforce by\nshare instead. Its first design also had problems:</p>\n<ul>\n<li>\n<p>fixed 10% / 5% tiers with no reason behind them</p>\n</li>\n<li>\n<p>a \"watch only\" group that sent no staff to spots we had selected</p>\n</li>\n<li>\n<p>a threshold that used information not yet available at the time of\nthe decision</p>\n</li>\n</ul>\n<p>Its code also did not run inside the team app until I reported each\nerror and it was fixed.</p>\n<p>Through this project, I learned that AI is an excellent partner: it\nwrites the code I want and offers many ideas. But only a user who\nclearly knows the project's direction can find and fix its mistakes.\nWhen I use AI's ideas, a person still has to judge whether each idea is\nlogically valid and whether it fits the goal of our project.</p>"
+    },
+    {
+     "label": "Contribution",
+     "sub": "",
+     "html": "<p><strong>Data 1 tab</strong></p>\n<ul>\n<li>\n<p>Designed the scenario that turns the team's EDA and models into\ndecisions</p>\n</li>\n<li>\n<p>Went beyond picking the top 5 surge spots: added outputs that a\nlogistics staff manager can act on, such as staff share (%) and a\nrecommended action for each spot</p>\n</li>\n<li>\n<p>Proposed a new evaluation method (surge coverage) that measures how\nwell these decisions match the actual data</p>\n</li>\n<li>\n<p>Implemented Step 6 (Decision) in the app</p>\n</li>\n</ul>\n<p><strong>AI tab</strong></p>\n<ul>\n<li>\n<p>Collected what each teammate wrote and built it into the AI tab</p>\n</li>\n</ul>\n<p><strong>App integration (Shiny)</strong></p>\n<ul>\n<li>\n<p>Built the overall skeleton of the Shiny app</p>\n</li>\n<li>\n<p>Combined the finished tabs from each teammate into one Shiny app</p>\n</li>\n</ul>\n<p><strong>Final deployment (Streamlit)</strong></p>\n<ul>\n<li>\n<p>Built the overall skeleton of the Streamlit version of the app</p>\n</li>\n<li>\n<p>Managed deployment and the final deployment link</p>\n</li>\n</ul>"
+    }
+   ]
+  },
+  {
+   "name": "Chaehyeon Lee",
+   "role": "Data 1 planning · Data 2 Steps 0–3",
+   "sections": [
+    {
+     "label": "What AI did",
+     "sub": "",
+     "html": "<ul>\n<li><p>Reviewed our Data 2 plan and wrote or revised the R Shiny code\nand the on-screen English text for Steps 0 to 3, based on the plan I\ngave it.</p></li>\n<li><p>Showed me how to save the pre-computed results (clustering,\nsilhouette scores) with saveRDS() so the app does not recompute them at\nrun time.</p></li>\n<li><p>Rewrote the code comments, and wrote scripts that turn the 150\nimages × 625 pixels into the CSV that my teammate needs for\nPCA.</p></li>\n</ul>"
+    },
+    {
+     "label": "What I did",
+     "sub": "Data 2 tab",
+     "html": "<ul>\n<li><p>Decided the question and the story of the tab, the four image\nfeatures, and which plots and steps to use.</p></li>\n<li><p>Ran the app, compared the plots with the text, and corrected the\ntext so it matches what the plots show. I also found problems myself and\ntold AI.</p></li>\n<li><p>Found that AI's plan did not match what team needed and asked for\na fix, and wrote back when the app did not show a change or when code\ngave an error.</p></li>\n<li><p>Applied the changes and made the final decisions.</p></li>\n</ul>"
+    },
+    {
+     "label": "Reflection",
+     "sub": "",
+     "html": "<p>AI helped me most with turning a plan into working code and clear\nEnglish text quickly, and with work that is easy to get wrong by hand,\nsuch as saving the pre-computed results, keeping the comments\nconsistent, and preparing the data for PCA. It was also useful as a\nreviewer. It pointed out a possible leakage problem (the PCA should be\nfit only on images from the training years) and a weak point in our\nstory (a fixed district-level feature can act like a district ID).</p>\n<p>But AI also failed in practical ways. It could not run R, so none of\nthe code it gave me had been executed, and I had to run everything\nmyself. AI also admitted that its suggestion had removed the original\npurpose of a plot. I learned to treat AI output as a draft, to read and\nrun every change before I accept it, to ask for edits as \"which line to\nchange\" so that I understand the code, and to say exactly what I need,\nfor example the size of the data matrix.</p>"
+    },
+    {
+     "label": "Contribution",
+     "sub": "",
+     "html": "<p><strong>Data 1 tab</strong></p>\n<ul>\n<li><p>Revised the final research question based on the lab session\nfeedback</p></li>\n<li><p>Drafted the overall step-by-step flow, visualizations, modeling,\nand insights</p></li>\n<li><p>Gave feedback on the content and interpretation</p></li>\n<li><p>Wrote the final presentation plan</p></li>\n</ul>\n<p><strong>Data 2 tab</strong></p>\n<ul>\n<li><p>Revised the final research question based on the lab session\nfeedback</p></li>\n<li><p>Drafted the overall step-by-step flow, visualizations, modeling,\nand insights</p></li>\n<li><p>Wrote the code for Steps 0 to 3 and implemented the app</p></li>\n<li><p>Gave feedback on the content and interpretation</p></li>\n<li><p>Wrote the final presentation plan</p></li>\n</ul>"
+    }
+   ]
+  },
+  {
+   "name": "Yehyun Kim",
+   "role": "Data 1 topic and warehouse data · Data 2 design and implementation",
+   "sections": [
+    {
+     "label": "What AI did",
+     "sub": "",
+     "html": "<p>AI provided initial ideas for exploring our logistics data and\ngenerated most of the R code for the analysis, visualizations, and Shiny\nimplementation. It also helped create scripts for precomputing results\nand improve my English writing.</p>"
+    },
+    {
+     "label": "What we did",
+     "sub": "",
+     "html": "<ul>\n<li>\n<p><strong>Data 1:</strong> Developed research questions, selected\ndatasets and forecasting models, and collected warehouse data.</p>\n</li>\n<li>\n<p><strong>Data 2:</strong> Designed the analytical flow, determined\nwhich numbers of principal components to compare, selected evaluation\nmetrics, compared forecasting performance, and considered computational\nefficiency.</p>\n</li>\n</ul>"
+    },
+    {
+     "label": "Reflection",
+     "sub": "",
+     "html": "<p>Through Project 2, I learned how to improve app efficiency by\nprecomputing time-consuming analyses. Building on this experience, I was\nable to suggest and apply the same approach to PCA and random forest\nevaluations using RDS files more quickly in Project 3. I also used\neventReactive() to update outputs. For model evaluation, I selected\ndifferent numbers of principal components to compare and chose MAE\nbecause it expresses forecasting errors in units that are meaningful for\nstaffing decisions. Although AI helped generate code efficiently, it\ncould not always provide suggestions that fully aligned with our project\ngoals. Through this project, I realized the importance of planning\nfeature extraction, computational efficiency, and evaluation metrics\nbefore implementation. Even when using AI to generate code, I need to\nkeep in mind how the models will be evaluated and whether the results\naddress our research questions.</p>\n<p>Aside from the technical aspects of the project, I also learned a lot\nabout teamwork. Five days before the deadline, we learned that our\nproject did not meet the assignment's goals. I initially felt\ndiscouraged and worried that we would not be able to finish on time.\nHowever, we worked together to explore new topics, refine our plan, and\nredesign the tabs. In the end, we completed all the tabs on time, and I\nwas proud of what we had accomplished together. Through this experience,\nI grew more confident in my ability to overcome challenges and work with\nmy teammates.</p>"
+    },
+    {
+     "label": "Contribution",
+     "sub": "",
+     "html": "<ul>\n<li>\n<p><strong>Data 1:</strong> Topic proposal, joint planning, and\nwarehouse data collection.</p>\n</li>\n<li>\n<p><strong>Data 2:</strong> Joint planning, tab design, and\nimplementation.</p>\n</li>\n</ul>"
+    }
+   ]
+  }
+ ],
+ "tabs": [
+  {
+   "tab": "PCA",
+   "by": "Seeyeon Kim",
+   "ai": "Drafted the R code and Shiny modules from the workflow, evaluation rules and caching structure we specified; checked the raw image files before modeling; helped debug layout problems; polished the English labels and insight text.",
+   "we": "Designed the search pipeline (projection → reconstruction → top-5 matches), compared validation accuracy across K = 1–150 and four distance metrics, added the confusion matrix, per-category precision/recall and a robustness check, refitted PCA on training images only, moved heavy validation into an offline script (pca_eval_cache.rds), and used eventReactive() so calculations run only on request."
+  },
+  {
+   "tab": "Data 1",
+   "by": "Aerim Jang (Steps 0–4), Seeyeon Kim (Step 5), Namhee Kim (Step 6); plan with Chaehyeon Lee and Yehyun Kim",
+   "ai": "Wrote the first draft of Steps 0–4 from our plan (figures, hover information, Insight cards that change with the selection) and translated our Korean text into English; built Step 6 as a Shiny module from our decision plan; fixed errors we reported and ran the rule comparisons we asked for (3/6/12-month error windows, count vs. rate).",
+   "we": "Wrote the plan (mission, Steps 0–6, controls, Insight structure, model table), chose the datasets and models and collected the warehouse data, checked the data for missing and duplicated values, built Step 5 from precomputed results, designed the Step 6 decision rules (5 spots, staff share, model-error deploy rule, 12-month window, M1), and checked every figure and sentence in the running app."
+  },
+  {
+   "tab": "Data 2",
+   "by": "Chaehyeon Lee (Steps 0–3), Yehyun Kim (design and implementation)",
+   "ai": "Wrote or revised the R Shiny code and English text for Steps 0–3 from our plan; showed how to save precomputed results (clustering, silhouette scores) with saveRDS(); wrote the script that turns 150 images × 625 pixels into the CSV used for PCA; helped write precomputation scripts.",
+   "we": "Decided the question, the story, the four image features and the plots; designed the analytical flow, chose which numbers of principal components to compare and the evaluation metric (MAE); compared the results, corrected the text to match the plots, and made the final decisions."
+  },
+  {
+   "tab": "AI",
+   "by": "Namhee Kim (built the tab); every member wrote their own part",
+   "ai": "Arranged the members' write-ups into a tab with the same layout as the other tabs.",
+   "we": "Each member wrote their own summary, reflection and contribution; one member collected them and built the tab."
+  }
+ ],
+ "ethics": "We understand the rules on data and AI use for this project, including following the license and privacy rules of every dataset we used, understanding all of our code, and knowing that presenting AI output as our own work may be academic misconduct. We certify that we have followed all of them. Any violation is our responsibility, and we agree to receive an F in this course if we have not."
+}

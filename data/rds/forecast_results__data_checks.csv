@@ -1,0 +1,64 @@
+"check","passed"
+"warehouse_area_2021.csv: 필요한 컬럼(district, warehouse_area_m2, year) 존재",TRUE
+"창고 데이터: 25개 자치구, 자치구당 1행",TRUE
+"창고 연면적: 결측/음수 없음",TRUE
+"창고 연면적: 2021년 단일 시점",TRUE
+"raw_inbound: 2018-01~2023-12 월별 파일 72개",TRUE
+"raw_inbound: 필수 컬럼 및 11개 품목 컬럼 존재",TRUE
+"raw_inbound: 결측치 없음",TRUE
+"raw_inbound: 수하인은 모두 서울특별시",TRUE
+"raw_inbound: 송하인_시코드 11 = 서울특별시",TRUE
+"raw_inbound: (일자, 송하인 시도, 수하인 구) 중복 없음",TRUE
+"raw_inbound: 배송년월일(YYYYMMDD) 파싱 성공",TRUE
+"raw_inbound: 2018-01-01~2023-12-31 일자 누락 없음",TRUE
+"inbound_monthly.csv == raw 전체 출발지 합산 (기존 CSV가 서울 출발을 포함함을 확인)",TRUE
+"Inbound(서울 외 출발): 필수 컬럼 존재",TRUE
+"Inbound(서울 외 출발): 월 = 매월 1일 Date 형식",TRUE
+"Inbound(서울 외 출발): 물동량 숫자형",TRUE
+"Inbound(서울 외 출발): 결측치 없음",TRUE
+"Inbound(서울 외 출발): 음수 물동량 없음",TRUE
+"Inbound(서울 외 출발): 자치구명이 창고 데이터 25개 자치구와 일치",TRUE
+"Inbound(서울 외 출발): 11개 품목명 일치",TRUE
+"Inbound(서울 외 출발): (월,자치구,품목) 중복 없음",TRUE
+"Inbound(서울 외 출발): 2018-01~2023-12 72개월 모두 존재",TRUE
+"Inbound(서울 외 출발): 72개월×25구×11품목 = 19,800행 (누락 없음)",TRUE
+"Outbound: 필수 컬럼 존재",TRUE
+"Outbound: 월 = 매월 1일 Date 형식",TRUE
+"Outbound: 물동량 숫자형",TRUE
+"Outbound: 결측치 없음",TRUE
+"Outbound: 음수 물동량 없음",TRUE
+"Outbound: 자치구명이 창고 데이터 25개 자치구와 일치",TRUE
+"Outbound: 11개 품목명 일치",TRUE
+"Outbound: (월,자치구,품목) 중복 없음",TRUE
+"Outbound: 2018-01~2023-12 72개월 모두 존재",TRUE
+"Outbound: 72개월×25구×11품목 = 19,800행 (누락 없음)",TRUE
+"Outbound: 품목 합계 == 자치구내_월합계 (집계 일관성)",TRUE
+"총물량 패널: 2방향×25구×72개월 = 3,600행, 모든 값 > 0",TRUE
+"공휴일 테이블: 날짜 중복 없음 (공휴일 중복 계산 방지)",TRUE
+"명절 테이블: 연휴는 모두 3일",TRUE
+"명절 테이블: 2018~2023 설·추석 12회 + 2024 설 1회",TRUE
+"달력: 월별 평일 수 20~23",TRUE
+"달력: 명절 전 14일 × 13회 = 182일 (명절 간 창 겹침 없음)",TRUE
+"달력: 월별 명절 전 일수 합 = 달력 범위 내 명절 전 날짜 수 (월 간 중복/누락 없음)",TRUE
+"달력: 2018~2023 명절 달 12개",TRUE
+"변수 테이블: 대상 월 수 × 50 조합",TRUE
+"변수 테이블: 모든 입력 변수가 유한값(NA/Inf 없음)",TRUE
+"품목 구성비: 11개 합 = 1",TRUE
+"실제값: 2019-01~2023-12 존재, 2024-01 은 미관측(NA)",TRUE
+"모든 월·방향에 25개 자치구",TRUE
+"누수 점검: lag1 ≠ 대상 월 실제값",TRUE
+"최적 설정: 2방향 × 4개 RF 모델",TRUE
+"2023 예측: 12개월 × 50조합 × 5모델 = 3,000행",TRUE
+"2023 예측: NA/Inf 없음",TRUE
+"2023 예측: 모든 모델이 동일한 600개 대상으로 평가",TRUE
+"2023 예측: 모델 간 평가 대상(방향·자치구·월) 완전 일치",TRUE
+"error_summary: 5모델 × 3구분 = 15행",TRUE
+"error_summary: 모델별 동일 n (전체 600, 명절 달 100)",TRUE
+"error_summary: MAE/WAPE 유한값",TRUE
+"var_importance: 2방향 × (6+7+17+18) = 96행",TRUE
+"var_importance: 라벨/값 정상",TRUE
+"top5_monthly: 예상 추가 물량 > 0 만 포함",TRUE
+"top5_monthly: 월·모델당 최대 5곳",TRUE
+"hit_counts: 12개월 × 5모델 = 60행",TRUE
+"hit_counts: 0~5 범위",TRUE
+"2024-01 예측: 50조합 × 5모델, NA/Inf 없음",TRUE
