@@ -106,7 +106,7 @@
   },
   {
    "name": "Yehyun Kim",
-   "role": "Data 1 topic and warehouse data · Data 2 design and implementation",
+   "role": "Data 1 topic, planning and warehouse data · Data 2 Steps 4–6",
    "sections": [
     {
      "label": "What AI did",
@@ -126,7 +126,7 @@
     {
      "label": "Contribution",
      "sub": "",
-     "html": "<ul>\n<li>\n<p><strong>Data 1:</strong> Topic proposal, joint planning, and\nwarehouse data collection.</p>\n</li>\n<li>\n<p><strong>Data 2:</strong> Joint planning, tab design, and\nimplementation.</p>\n</li>\n</ul>"
+     "html": "<p><strong>Data 1 tab</strong></p>\n<ul>\n<li><p>Proposed the initial research topic and participated in refining the final research questions.</p></li>\n<li><p>Participated in planning the overall analytical flow, selecting datasets, and discussing forecasting models.</p></li>\n<li><p>Collected and organized warehouse area data for the 25 districts of Seoul.</p></li>\n</ul>\n<p><strong>Data 2 tab</strong></p>\n<ul>\n<li><p>Participated in designing the research questions and overall analytical flow.</p></li>\n<li><p>Designed and implemented Steps 4–6, including PCA-based feature extraction, selection of the numbers of principal components, and evaluation using MAE.</p></li>\n<li><p>Improved computational efficiency using RDS files and eventReactive(), and refined visualizations and insight cards based on team feedback.</p></li>\n</ul>"
     }
    ]
   }
@@ -146,7 +146,7 @@
   },
   {
    "tab": "Data 2",
-   "by": "Chaehyeon Lee (Steps 0–3), Yehyun Kim (design and implementation)",
+   "by": "Chaehyeon Lee (Steps 0–3), Yehyun Kim (Steps 4–6)",
    "ai": "Wrote or revised the R Shiny code and English text for Steps 0–3 from our plan; showed how to save precomputed results (clustering, silhouette scores) with saveRDS(); wrote the script that turns 150 images × 625 pixels into the CSV used for PCA; helped write precomputation scripts.",
    "we": "Decided the question, the story, the four image features and the plots; designed the analytical flow, chose which numbers of principal components to compare and the evaluation metric (MAE); compared the results, corrected the text to match the plots, and made the final decisions."
   },
