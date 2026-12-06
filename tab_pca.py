@@ -165,16 +165,22 @@ def render():
       <div class="cell"><b>5. Reconstruct</b>x̂ = μ + zV<sub>K</sub><sup>T</sup> → inspect |x − x̂|</div></div></div>''')
     with st.container(border=True):
         srcs = ["Catalogue"] + (["Self-check"] if M["sc"] is not None else []) + ["Upload"]
+        # The photo-type radio sits outside the form so that changing it reruns at once
+        # and only the matching picker is shown (same as the R Shiny conditional input).
+        src = st.radio("Input photo", srcs, horizontal=True, key="pca_src")
+        cid = scp = up = None
         with st.form("pca_search"):
-            c = st.columns([1.4, 1.4, 1.4, 1.2, 0.8], vertical_alignment="bottom")
-            src = c[0].radio("Input photo", srcs, horizontal=True, key="pca_src")
-            cid = c[1].selectbox("Catalogue ID", cat_ids, format_func=fmt_id, key="pca_cat")
-            scp = c[1].selectbox("Self-check photo", M["sc"].photo.tolist(), key="pca_sc") if M["sc"] is not None else None
-            up = c[2].file_uploader("Upload image", type=["png", "jpg", "jpeg"], key="pca_up")
-            K = c[3].slider("K (Number of PCs)", 1, Kmax, Kdef, key="pca_k")
-            metric = c[3].selectbox("Distance metric", mk, format_func=metric_fmt, key="pca_metric")
-            c[4].form_submit_button("Run search", type="primary")
-        html('<p class="note">Pick the input photo type, then the photo for it; the other pickers are ignored. Click <b>Run search</b> to update.</p>')
+            c = st.columns([2.2, 1.4, 0.8], vertical_alignment="bottom")
+            if src == "Catalogue":
+                cid = c[0].selectbox("Catalogue ID", cat_ids, format_func=fmt_id, key="pca_cat")
+            elif src == "Self-check":
+                scp = c[0].selectbox("Self-check photo", M["sc"].photo.tolist(), key="pca_sc")
+            else:
+                up = c[0].file_uploader("Upload image", type=["png", "jpg", "jpeg"], key="pca_up")
+            K = c[1].slider("K (Number of PCs)", 1, Kmax, Kdef, key="pca_k")
+            metric = c[1].selectbox("Distance metric", mk, format_func=metric_fmt, key="pca_metric")
+            c[2].form_submit_button("Run search", type="primary")
+        html('<p class="note">Pick the input photo type, then the photo for it. Click <b>Run search</b> to update.</p>')
         exclude, truth = None, None
         try:
             if src == "Catalogue":
